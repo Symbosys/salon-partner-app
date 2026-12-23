@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -24,6 +25,7 @@ export default function PartnerLoginScreen() {
   const [loading, setLoading] = useState(false);
   const [mobileError, setMobileError] = useState("");
   const [otpError, setOtpError] = useState("");
+  const [otpMessage, setOtpMessage] = useState("");
   const handleSendOtp = async () => {
     setMobileError("");
     setOtpError("");
@@ -48,6 +50,10 @@ export default function PartnerLoginScreen() {
         setMobileError(data?.message || "Unable to send OTP");
         return;
       }
+      const msg =
+        data?.message || (data?.otp ? `Your OTP is ${data.otp}` : "OTP sent");
+      setOtpMessage(msg);
+      Alert.alert("OTP Sent", msg);
       setShowOtp(true);
       setTimeout(() => {
         otpRefs.current[0]?.focus();
@@ -154,6 +160,7 @@ export default function PartnerLoginScreen() {
     setShowOtp(false);
     setOtp(["", "", "", ""]);
     setOtpError("");
+    setOtpMessage("");
     setMobileError("");
     setTimeout(() => {
       otpRefs.current[0]?.blur();
@@ -291,6 +298,28 @@ export default function PartnerLoginScreen() {
                       We've sent a 4-digit code to{" "}
                       <Text style={styles.mobileBold}>+91 {mobileNumber}</Text>
                     </Text>
+                    {otpMessage ? (
+                      <View
+                        style={{
+                          backgroundColor: "#F5F2FF",
+                          borderRadius: 8,
+                          paddingVertical: 8,
+                          paddingHorizontal: 12,
+                          marginBottom: 12,
+                        }}
+                      >
+                        <Text
+                          style={{
+                            color: "#5B3CC4",
+                            fontSize: 13,
+                            fontWeight: "600",
+                            textAlign: "center",
+                          }}
+                        >
+                          {otpMessage}
+                        </Text>
+                      </View>
+                    ) : null}
                     <View style={styles.otpRow}>
                       {otp.map((digit, index) => (
                         <TextInput

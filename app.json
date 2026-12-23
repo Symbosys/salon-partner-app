@@ -7,6 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "salonpartnerapp",
     "userInterfaceStyle": "automatic",
+    "owner": "symbosys",
     "ios": {
       "icon": "./assets/expo.icon"
     },
@@ -26,7 +27,10 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      ["react-native-maps", {}],
+      [
+        "react-native-maps",
+        {}
+      ],
       "expo-router",
       [
         "expo-splash-screen",
@@ -45,7 +49,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "c8407538-fda4-43fb-8b98-6e290f6bd41a"
+        "projectId": "356ccd14-56dc-4ed3-bb79-340b0ad47709"
       }
     }
   }
