@@ -1,8 +1,9 @@
 import { API_URL } from "@/constants/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Redirect } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
 type AppRoute =
   | "/partner/login"
   | "/partner/registration"
@@ -56,7 +57,12 @@ export default function Index() {
         console.error("Startup Partner Check Error:", error);
         if (isMounted) setRoute("/partner/login");
       } finally {
-        if (isMounted) setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+          setTimeout(() => {
+            SplashScreen.hideAsync().catch(() => {});
+          }, 100);
+        }
       }
     };
     checkPartnerSession();
@@ -69,13 +75,9 @@ export default function Index() {
       <View
         style={{
           flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
           backgroundColor: "#FFFFFF",
         }}
-      >
-        <ActivityIndicator size="large" color="#5B3CC4" />
-      </View>
+      />
     );
   }
   return <Redirect href={route as any} />;

@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
+  Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -50,8 +51,11 @@ export default function PartnerLoginScreen() {
         setMobileError(data?.message || "Unable to send OTP");
         return;
       }
-      const msg =
-        data?.message || (data?.otp ? `Your OTP is ${data.otp}` : "OTP sent");
+      const msg = data?.otp
+        ? data?.message && String(data.message).includes(String(data.otp))
+          ? data.message
+          : `${data?.message || "OTP sent successfully"}. Your OTP is ${data.otp}`
+        : data?.message || "OTP sent";
       setOtpMessage(msg);
       Alert.alert("OTP Sent", msg);
       setShowOtp(true);
@@ -181,11 +185,15 @@ export default function PartnerLoginScreen() {
             <View style={styles.main}>
               <View style={styles.header}>
                 <View style={styles.brandRow}>
-                  <View style={styles.logo}>
-                    <Text style={styles.logoText}>S</Text>
+                  <View style={styles.logoWrap}>
+                    <Image
+                      source={require("@/assets/images/splash-icon.png")}
+                      style={styles.logoImage}
+                      resizeMode="contain"
+                    />
                   </View>
                   <View>
-                    <Text style={styles.brandName}>SalonApp</Text>
+                    <Text style={styles.brandName}>Book My Salon</Text>
                     <Text style={styles.brandSubtext}>Partner Portal</Text>
                   </View>
                 </View>
@@ -412,18 +420,19 @@ const styles = StyleSheet.create({
   brandRow: {
     alignItems: "center",
   },
-  logo: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
-    backgroundColor: "#5B3CC4",
+  logoWrap: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderWidth: 1,
+    borderColor: "#E8E2F4",
     alignItems: "center",
     justifyContent: "center",
   },
-  logoText: {
-    color: "#FFFFFF",
-    fontSize: 23,
-    fontWeight: "900",
+  logoImage: {
+    width: 220,
+    height: 52,
   },
   brandName: {
     marginTop: 8,

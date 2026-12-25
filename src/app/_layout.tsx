@@ -1,4 +1,3 @@
-import { AnimatedSplashOverlay } from "@/components/animated-icon";
 import { API_URL } from "@/constants/api";
 import { setupPartnerNotificationTapHandler } from "@/services/notifications";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -26,9 +25,14 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
       <AuthStatusCheck />
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: "#FFFFFF" },
+          animation: "none",
+        }}
+      />
     </ThemeProvider>
   );
 }
